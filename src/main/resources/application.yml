@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: search-typeahead
+  datasource:
+    url: jdbc:postgresql://localhost:5432/typeahead
+    username: typeahead
+    password: typeahead
+    hikari:
+      maximum-pool-size: 20
+  sql:
+    init:
+      mode: always          # runs schema.sql on startup (idempotent)
+
+# Distributed cache nodes. With redis.embedded=true the app spawns a real
+# redis-server process for each LOCAL port at startup (no Docker needed).
+redis:
+  nodes: localhost:6379,localhost:6380,localhost:6381
+  vnodes: 150
+  embedded: true
+
+# Ranking + cache behaviour
+score:
+  enhanced-ranking: true     # true = recency-aware (20% feature); false = pure count
+  w1: 1.0                     # weight on log10(total_count)
+  w2: 2.0                     # weight on decayed recent_score
+  half-life-seconds: 3600     # recency half-life (1h)
+  cache-ttl-seconds: 45       # suggestion cache TTL
+  max-prefix-len: 12          # longest prefix we cache / invalidate
+
+# Batch write buffer
+batch:
+  interval-ms: 2000          # flush at least this often
+  size: 500                  # ...or when this many distinct queries are buffered
+  trending-limit: 10
+  trending-ttl-seconds: 10
+
+logging:
+  level:
+    com.typeahead: INFO

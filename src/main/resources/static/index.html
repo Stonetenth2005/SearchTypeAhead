@@ -1,0 +1,33 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Typeahead</title>
+<link rel="stylesheet" href="styles.css">
+
+<main class="wrap">
+  <h1>Search Typeahead</h1>
+  <p class="sub">Type to see suggestions ranked by popularity &amp; recency. Press Enter or click to search.</p>
+
+  <div class="searchbar">
+    <div class="combo">
+      <input id="q" type="text" autocomplete="off" spellcheck="false"
+             placeholder="Search for anything…"
+             role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list">
+      <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+    </div>
+    <button id="go">Search</button>
+  </div>
+
+  <div id="status" class="status" hidden></div>
+
+  <section id="response" class="card response" hidden>
+    <h2>Search response</h2>
+    <pre id="responseBody"></pre>
+  </section>
+
+  <section class="card">
+    <h2>🔥 Trending searches</h2>
+    <ol id="trending" class="trending"><li class="muted">Loading…</li></ol>
+  </section>
+</main>
+
+<script src="app.js"></script>
