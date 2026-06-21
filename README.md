@@ -9,6 +9,13 @@ updates are **batched** to avoid a DB write per keystroke.
 Built with **Java 17 + Spring Boot**, **Postgres**, and **real multi-node Redis**
 (spawned in-process — no Docker required).
 
+| Suggestions (recency-boosted) | Trending searches |
+|---|---|
+| ![Suggestions dropdown](docs/screenshots/01-suggestions.png) | ![Trending](docs/screenshots/02-trending.png) |
+
+> Above: after searching "lonesome dove" repeatedly, the recency-aware ranking
+> lifts it above the all-time-popular "london" in both suggestions and trending.
+
 ---
 
 ## 1. Features → assignment rubric
@@ -73,7 +80,7 @@ The loader writes `data/queries.csv` and bulk-loads it with `psql \copy`.
 mvn spring-boot:run
 ```
 
-Open **http://localhost:8080**. The schema is created automatically on startup.
+Open **http://localhost:8090**. The schema is created automatically on startup.
 
 ---
 
@@ -90,11 +97,11 @@ Open **http://localhost:8080**. The schema is created automatically on startup.
 **Examples**
 
 ```bash
-curl "http://localhost:8080/suggest?q=ip"
-curl -X POST http://localhost:8080/search -H "Content-Type: application/json" -d "{\"query\":\"iphone\"}"
-curl "http://localhost:8080/cache/debug?prefix=ip"
-curl "http://localhost:8080/trending"
-curl "http://localhost:8080/metrics"
+curl "http://localhost:8090/suggest?q=ip"
+curl -X POST http://localhost:8090/search -H "Content-Type: application/json" -d "{\"query\":\"iphone\"}"
+curl "http://localhost:8090/cache/debug?prefix=ip"
+curl "http://localhost:8090/trending"
+curl "http://localhost:8090/metrics"
 ```
 
 ---

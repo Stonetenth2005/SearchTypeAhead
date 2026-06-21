@@ -65,7 +65,7 @@ function closeList() {
   input.setAttribute("aria-expanded", "false");
 }
 
-const fetchSuggestions = debounce(async (prefix) => {
+async function doFetch(prefix) {
   if (!prefix) { items = []; closeList(); return; }
   try {
     const res = await fetch(`/suggest?q=${encodeURIComponent(prefix)}`);
@@ -78,7 +78,9 @@ const fetchSuggestions = debounce(async (prefix) => {
     setStatus("Could not load suggestions: " + e.message, true);
     closeList();
   }
-}, 150);
+}
+
+const fetchSuggestions = debounce(doFetch, 150);
 
 // ---- search submission -------------------------------------------------
 
@@ -154,3 +156,11 @@ document.addEventListener("click", (e) => {
 $("go").addEventListener("click", () => submit());
 
 loadTrending();
+
+// Shareable/demo deep-link: /?q=lon prefills the box and opens suggestions.
+const initialQ = new URLSearchParams(location.search).get("q");
+if (initialQ) {
+  input.value = initialQ;
+  input.focus();
+  doFetch(initialQ.trim());
+}
